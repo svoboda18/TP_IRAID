@@ -20,4 +20,14 @@ public interface VaccinationService extends Remote {
                         throws RemoteException;
 
         java.util.List<String> listAllPersons() throws RemoteException;
+
+        java.util.List<String> listKnownDiseases() throws RemoteException;
+
+        java.util.List<String> listKnownCenters() throws RemoteException;
+
+        java.util.List<String> listAllVaccinationEntries() throws RemoteException;
+
+        java.util.List<String> listAllAppointments() throws RemoteException;
+
+        String getAppointmentStatus(String personId) throws RemoteException;
 }

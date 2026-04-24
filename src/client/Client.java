@@ -2,6 +2,7 @@ package client;
 
 import common.VaccinationService;
 
+import javax.swing.SwingUtilities;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.util.ArrayList;
@@ -14,7 +15,18 @@ public class Client {
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        String host = args.length > 0 ? args[0] : "localhost";
+        ClientTheme.applyNimbus();
+
+        String host = "localhost";
+        boolean cliMode = false;
+
+        for (String arg : args) {
+            if ("--cli".equalsIgnoreCase(arg)) {
+                cliMode = true;
+            } else if (!arg.isBlank()) {
+                host = arg;
+            }
+        }
 
         try {
             Registry registry = LocateRegistry.getRegistry(host, 1099);
@@ -25,7 +37,16 @@ public class Client {
             System.exit(1);
         }
 
-        mainMenu();
+        if (cliMode) {
+            mainMenu();
+            return;
+        }
+
+        final String uiHost = host;
+        SwingUtilities.invokeLater(() -> {
+            VaccinationClientFrame ui = new VaccinationClientFrame(service, uiHost);
+            ui.setVisible(true);
+        });
     }
 
     private static void mainMenu() {
